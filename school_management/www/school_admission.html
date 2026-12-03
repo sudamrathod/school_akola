@@ -1,0 +1,167 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Online Admission") }} · {{ school.school_name }}{% endblock %}
+
+{% block page_content %}
+<div class="spx">
+	<section class="spx-hero spx-hero-adm">
+		<div class="spx-hero-in">
+			<div class="spx-brand">
+				{% if school.logo %}<img src="{{ school.logo }}" alt="">{% else %}<span class="spx-logo-ph">{{ (school.school_name or "S")[0] }}</span>{% endif %}
+				<div><div class="spx-school">{{ school.school_name }}</div>
+				<div class="spx-hero-sub">{% if school.affiliation_board %}{{ school.affiliation_board }} · {% endif %}{{ _("Admissions open") }}{% if current_year %} {{ current_year }}{% endif %}</div></div>
+			</div>
+			<h1 class="spx-greet">{{ _("Online Admission Registration") }} 🎓</h1>
+			<p class="spx-hero-sub">{{ _("Fill this 3-step form. The school office will review your application and contact you.") }}</p>
+			<div class="spx-hero-points"><span>✅ {{ _("Takes ~5 minutes") }}</span><span>🔒 {{ _("Your data is safe") }}</span><span>📲 {{ _("Track status online") }}</span></div>
+		</div>
+	</section>
+
+	{% if not years or not classes %}
+	<section class="spx-empty"><div class="spx-empty-ic">📭</div><h3>{{ _("Admissions are currently closed") }}</h3>
+		<p class="spx-muted">{{ _("Please check back later or contact the school office.") }}</p></section>
+	{% else %}
+	<section class="spx-card spx-form-card">
+		<ol class="spx-wiz" id="wiz-steps">
+			<li class="active"><span>1</span>{{ _("Student") }}</li>
+			<li><span>2</span>{{ _("Parent") }}</li>
+			<li><span>3</span>{{ _("Account & Submit") }}</li>
+		</ol>
+		<form id="adm-form" novalidate>
+			<div class="spx-step" data-step="1">
+				<h3 class="spx-h3">👦 {{ _("Student details") }}</h3>
+				<div class="spx-grid">
+					<label>{{ _("First name") }} *<input name="first_name" class="form-control" required maxlength="60"></label>
+					<label>{{ _("Middle name") }}<input name="middle_name" class="form-control" maxlength="60"></label>
+					<label>{{ _("Last name") }}<input name="last_name" class="form-control" maxlength="60"></label>
+					<label>{{ _("Date of birth") }} *<input name="date_of_birth" type="date" class="form-control" required></label>
+					<label>{{ _("Gender") }} *<select name="gender" class="form-control" required><option value="">{{ _("Select") }}</option>
+						<option value="Male">{{ _("Male") }}</option><option value="Female">{{ _("Female") }}</option><option value="Other">{{ _("Other") }}</option></select></label>
+					<label>{{ _("Blood group") }}<select name="blood_group" class="form-control"><option value=""></option>
+						{% for b in ["A+","A-","B+","B-","AB+","AB-","O+","O-"] %}<option>{{ b }}</option>{% endfor %}</select></label>
+					<label>{{ _("Admission for class") }} *<select name="applying_for_class" class="form-control" required><option value="">{{ _("Select class") }}</option>
+						{% for c in classes %}<option>{{ c }}</option>{% endfor %}</select></label>
+					<label>{{ _("Academic year") }} *<select name="academic_year" class="form-control" required>
+						{% for y in years %}<option {% if y == current_year %}selected{% endif %}>{{ y }}</option>{% endfor %}</select></label>
+					<label>{{ _("Previous school") }}<input name="previous_school" class="form-control" maxlength="120"></label>
+					<label>{{ _("Previous class") }}<input name="previous_class" class="form-control" maxlength="40"></label>
+				</div>
+			</div>
+			<div class="spx-step" data-step="2" hidden>
+				<h3 class="spx-h3">👨‍👩‍👧 {{ _("Parent / guardian details") }}</h3>
+				<div class="spx-grid">
+					<label>{{ _("Parent full name") }} *<input name="guardian_name" class="form-control" required maxlength="100" value="{{ user_name }}"></label>
+					<label>{{ _("Relation") }} *<select name="relation" class="form-control" required>
+						{% for r in ["Father","Mother","Guardian","Grandparent","Sibling","Other"] %}<option>{{ r }}</option>{% endfor %}</select></label>
+					<label>{{ _("Mobile number") }} *<input name="guardian_phone" type="tel" class="form-control" required pattern="[0-9+ -]{10,15}" placeholder="+91 98xxxxxxxx"></label>
+					<label>{{ _("Email") }} *<input name="guardian_email" type="email" class="form-control" required value="{{ user_email or '' }}" {% if not is_guest %}readonly{% endif %}></label>
+					<label>{{ _("Occupation") }}<input name="occupation" class="form-control" maxlength="80"></label>
+					<label class="spx-span2">{{ _("Residential address") }}<textarea name="current_address" class="form-control" rows="2" maxlength="400"></textarea></label>
+				</div>
+				<details class="spx-more"><summary>➕ {{ _("Add second parent (optional)") }}</summary>
+					<div class="spx-grid">
+						<label>{{ _("Name") }}<input name="guardian2_name" class="form-control" maxlength="100"></label>
+						<label>{{ _("Relation") }}<select name="guardian2_relation" class="form-control"><option>Mother</option><option>Father</option><option>Guardian</option></select></label>
+						<label>{{ _("Mobile number") }}<input name="guardian2_phone" type="tel" class="form-control" pattern="[0-9+ -]{10,15}"></label>
+						<label>{{ _("Email") }}<input name="guardian2_email" type="email" class="form-control"></label>
+					</div>
+				</details>
+			</div>
+			<div class="spx-step" data-step="3" hidden>
+				{% if is_guest %}
+				<h3 class="spx-h3">🔐 {{ _("Create your parent portal login") }}</h3>
+				<p class="spx-muted">{{ _("Use your email above and choose a password to track the application and, after admission, see attendance, fees and results.") }}
+					{{ _("Already have an account?") }} <a href="/login?redirect-to=/school-admission">{{ _("Log in") }}</a></p>
+				<div class="spx-grid">
+					<label>{{ _("Password") }} *<input name="password" type="password" class="form-control" minlength="8" autocomplete="new-password" required></label>
+					<label>{{ _("Confirm password") }} *<input name="password2" type="password" class="form-control" minlength="8" autocomplete="new-password" required></label>
+				</div>
+				<div class="spx-muted spx-small">{{ _("At least 8 characters with letters and numbers.") }}</div>
+				{% else %}
+				<h3 class="spx-h3">✅ {{ _("Review & submit") }}</h3>
+				<p class="spx-muted">{{ _("You are logged in as") }} <b>{{ user_email }}</b>. {{ _("The application will appear in your School Portal.") }}</p>
+				{% endif %}
+				<div class="spx-review" id="adm-review"></div>
+				<label class="spx-check"><input type="checkbox" name="consent" required> {{ _("I confirm the information is correct and consent to the school processing it for admission.") }}</label>
+				<div class="spx-muted spx-small">📄 {{ _("Documents (birth certificate, photo, previous school record) are verified at the school office.") }}</div>
+			</div>
+			<div class="spx-err" id="adm-err" hidden></div>
+			<div class="spx-wiz-nav">
+				<button type="button" class="spx-btn spx-btn-ghost-dark" id="btn-back" hidden>← {{ _("Back") }}</button>
+				<button type="button" class="spx-btn spx-btn-primary" id="btn-next">{{ _("Next") }} →</button>
+				<button type="submit" class="spx-btn spx-btn-primary" id="btn-submit" hidden>{{ _("Submit Application") }}</button>
+			</div>
+		</form>
+		<div id="adm-done" class="spx-done" hidden></div>
+	</section>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+(function () {
+	const form = document.getElementById("adm-form");
+	if (!form) return;
+	let step = 1;
+	const steps = form.querySelectorAll(".spx-step"), wiz = document.querySelectorAll("#wiz-steps li");
+	const back = document.getElementById("btn-back"), next = document.getElementById("btn-next"), submit = document.getElementById("btn-submit");
+	const err = document.getElementById("adm-err");
+	const esc = (v) => frappe.utils.escape_html(v || "");
+	const showErr = (m) => { err.innerHTML = m; err.hidden = !m; };
+
+	function valid(n) {
+		const box = form.querySelector(`.spx-step[data-step="${n}"]`);
+		for (const el of box.querySelectorAll("input,select,textarea")) {
+			if (!el.checkValidity()) { el.reportValidity(); return false; }
+		}
+		if (n === 1) {
+			const dob = form.date_of_birth.value;
+			if (dob && new Date(dob) >= new Date()) { showErr(__("Date of birth must be in the past")); return false; }
+		}
+		if (n === 3 && form.password && form.password.value !== form.password2.value) { showErr(__("Passwords do not match")); return false; }
+		showErr("");
+		return true;
+	}
+	function go(n) {
+		step = n;
+		steps.forEach((s) => (s.hidden = Number(s.dataset.step) !== n));
+		wiz.forEach((w, i) => { w.classList.toggle("active", i === n - 1); w.classList.toggle("done", i < n - 1); });
+		back.hidden = n === 1; next.hidden = n === 3; submit.hidden = n !== 3;
+		if (n === 3) {
+			const v = (k) => esc(form[k] ? form[k].value : "");
+			document.getElementById("adm-review").innerHTML = `<div><span>${__("Student")}</span><b>${v("first_name")} ${v("middle_name")} ${v("last_name")}</b></div>
+				<div><span>${__("Class")}</span><b>${v("applying_for_class")} · ${v("academic_year")}</b></div>
+				<div><span>${__("Date of birth")}</span><b>${v("date_of_birth")}</b></div>
+				<div><span>${__("Parent")}</span><b>${v("guardian_name")} (${v("relation")})</b></div>
+				<div><span>${__("Contact")}</span><b>${v("guardian_phone")} · ${v("guardian_email")}</b></div>`;
+		}
+		form.scrollIntoView({ behavior: "smooth", block: "start" });
+	}
+	next.addEventListener("click", () => valid(step) && go(step + 1));
+	back.addEventListener("click", () => go(step - 1));
+	form.addEventListener("submit", (e) => {
+		e.preventDefault();
+		if (!valid(3)) return;
+		const args = Object.fromEntries(new FormData(form).entries());
+		delete args.password2; delete args.consent;
+		submit.disabled = true;
+		submit.textContent = __("Submitting…");
+		frappe.call({ method: "school_management.api.apply_for_admission", args, type: "POST",
+			callback(r) {
+				const m = r.message;
+				form.hidden = true;
+				document.getElementById("wiz-steps").hidden = true;
+				const done = document.getElementById("adm-done");
+				done.hidden = false;
+				done.innerHTML = `<div class="spx-done-ic">🎉</div><h2>${__("Application submitted!")}</h2>
+					<p>${__("Your application number is")}</p><div class="spx-appno">${esc(m.application)}</div>
+					<p class="spx-muted">${__("The admission office will review it and contact you. You can track its status in the School Portal.")}</p>
+					${m.logged_in ? `<a class="spx-btn spx-btn-primary" href="/school-portal">${__("Go to School Portal")} →</a>` : `<a class="spx-btn spx-btn-primary" href="/login">${__("Log in")}</a>`}`;
+			},
+			error() { submit.disabled = false; submit.textContent = __("Submit Application"); },
+		});
+	});
+})();
+</script>
+{% endblock %}

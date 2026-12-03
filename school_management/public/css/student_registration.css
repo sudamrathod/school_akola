@@ -1,0 +1,100 @@
+/* Student Registration Form (/student-registration) */
+:root {
+	--srf-accent: #b5525a;
+	--srf-accent-d: #973f47;
+	--srf-field: #7ea6d6;
+	--srf-ink: #2d2d2d;
+	--srf-muted: #6b6b6b;
+}
+body { background: #2b2118; }
+.srf, .srf * { box-sizing: border-box; }
+.srf {
+	min-height: 100vh;
+	padding: 40px 16px;
+	font-family: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	color: var(--srf-ink);
+	/* warm, blurred "library" backdrop */
+	background:
+		radial-gradient(ellipse at 15% 20%, rgba(255, 236, 200, .25), transparent 45%),
+		radial-gradient(ellipse at 85% 10%, rgba(255, 255, 255, .18), transparent 40%),
+		repeating-linear-gradient(90deg, rgba(0, 0, 0, .18) 0 3px, transparent 3px 70px),
+		linear-gradient(180deg, #5b4330 0%, #3b2b1f 45%, #8a6d52 100%);
+}
+.srf-wrap { max-width: 900px; margin: 0 auto; }
+.srf-title {
+	margin: 0; padding: 22px 16px; text-align: center;
+	background: rgba(20, 14, 10, .72);
+	color: #fff; font-weight: 400; font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: .08em; text-transform: uppercase;
+}
+.srf-box {
+	display: grid; grid-template-columns: 1fr 1fr;
+	background: #fff; box-shadow: 0 25px 60px rgba(0, 0, 0, .45);
+}
+
+/* ---------- form side ---------- */
+.srf-form-side { padding: 26px 26px 30px; }
+.srf-f { margin-bottom: 14px; }
+.srf-f label, .srf-glabel {
+	display: block; margin-bottom: 6px;
+	font-size: .74rem; font-style: italic; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #444;
+}
+.srf-f label b { color: var(--srf-accent); font-weight: 700; }
+.srf input:not([type=radio]), .srf select {
+	width: 100%; height: 40px; padding: 0 10px;
+	border: 1.5px solid var(--srf-field); border-radius: 0; background: #fff;
+	font-size: .92rem; color: var(--srf-ink); font-family: inherit; outline: 0;
+	transition: border-color .15s, box-shadow .15s;
+}
+.srf input::placeholder { color: #a3a3a3; }
+.srf input:focus, .srf select:focus { border-color: var(--srf-accent); box-shadow: 0 0 0 3px rgba(181, 82, 90, .15); }
+.srf input[readonly] { background: #f4f4f4; }
+.srf .srf-bad { border-color: #e53935 !important; box-shadow: 0 0 0 3px rgba(229, 57, 53, .15) !important; }
+.srf-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.srf-grid2.srf-tight { gap: 18px; }
+.srf-hint { display: block; margin-top: 6px; font-size: .8rem; color: #e53935; }
+.srf-hint.ok { color: #2e7d32; }
+.srf-hint.ok::before { content: "✓ "; }
+
+.srf-gender { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 22px; margin: 20px 0 18px; }
+.srf-gender .srf-glabel { margin: 0 8px 0 0; }
+.srf-gender label { display: flex; align-items: center; gap: 6px; margin: 0; font-size: .9rem; cursor: pointer; }
+.srf-gender input { accent-color: var(--srf-accent); }
+
+.srf-btn {
+	display: block; width: 100%; padding: 11px; border: 0; border-radius: 0; cursor: pointer;
+	background: var(--srf-accent); color: #fff; font-weight: 700; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase;
+	text-align: center; transition: background .15s;
+}
+.srf-btn:hover { background: var(--srf-accent-d); color: #fff; text-decoration: none; }
+.srf-btn:disabled { opacity: .7; cursor: wait; }
+.srf-btn-link { margin-top: 18px; }
+
+.srf-alert { padding: 10px 12px; margin-bottom: 14px; background: #fdecea; color: #b71c1c; border-left: 4px solid #e53935; font-size: .88rem; }
+.srf-note { padding: 10px 12px; margin-bottom: 14px; background: #eef5fc; color: #1e4f86; border-left: 4px solid var(--srf-field); font-size: .86rem; }
+.srf-foot { margin: 14px 0 0; text-align: center; font-size: .85rem; color: var(--srf-muted); }
+.srf-foot a, .srf-link { color: var(--srf-accent); font-weight: 600; }
+
+.srf-done, .srf-closed { text-align: center; padding: 40px 6px; }
+.srf-big { font-size: 3.2rem; line-height: 1; margin-bottom: 10px; }
+.srf-done h2, .srf-closed h2 { margin: 0 0 8px; font-size: 1.4rem; color: var(--srf-accent-d); }
+.srf-appno {
+	display: inline-block; margin: 6px 0 14px; padding: 8px 16px;
+	border: 2px dashed var(--srf-accent); font-weight: 700; font-size: 1.1rem; letter-spacing: .04em;
+}
+.srf-muted { color: var(--srf-muted); font-size: .9rem; }
+
+/* ---------- illustration side ---------- */
+.srf-art { position: relative; min-height: 100%; overflow: hidden; background: #e9cfa8; }
+.srf-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+	.srf { padding: 20px 12px; }
+	.srf-box { grid-template-columns: 1fr; }
+	.srf-art { order: -1; height: 180px; min-height: 0; }
+	.srf-form-side { padding: 20px 16px 24px; }
+}
+@media (max-width: 420px) {
+	.srf-grid2 { grid-template-columns: 1fr; }
+	.srf-grid2.srf-tight { gap: 14px; }
+}

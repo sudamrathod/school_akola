@@ -1,0 +1,93 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-16 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "subject",
+  "maximum_marks",
+  "passing_marks",
+  "obtained_marks",
+  "is_absent",
+  "grade",
+  "remarks",
+  "entered_by"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "subject",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Subject",
+   "options": "Subject",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "maximum_marks",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Maximum Marks",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "passing_marks",
+   "fieldtype": "Float",
+   "label": "Passing Marks",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "obtained_marks",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Obtained Marks"
+  },
+  {
+   "columns": 1,
+   "fieldname": "is_absent",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Absent"
+  },
+  {
+   "columns": 1,
+   "fieldname": "grade",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Grade",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "remarks",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "entered_by",
+   "fieldtype": "Link",
+   "label": "Entered By",
+   "options": "User",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-16 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Examination",
+ "name": "Assessment Marks Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

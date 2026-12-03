@@ -1,0 +1,433 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("School Portal") }} · {{ school.school_name }}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block style %}
+{{ super() }}
+<link rel="stylesheet" href="/assets/school_management/css/portal_app.css?v=4">
+{% endblock %}
+
+{% block page_container %}
+{% set steps = ["Submitted", "Under Review", "Approved", "Enrolled"] %}
+<div class="pa" id="pa">
+	<!-- ===================== SIDEBAR ===================== -->
+	<aside class="pa-side" id="pa-side">
+		<div class="pa-brand">
+			{% if school.logo %}<img src="{{ school.logo }}" alt="">{% else %}<span class="pa-logo">{{ (school.school_name or "S")[0] }}</span>{% endif %}
+			<div><div class="pa-bname">{{ school.school_name }}</div><div class="pa-bsub">{{ _("Parent & Student Portal") }}</div></div>
+		</div>
+		<nav class="pa-nav" id="pa-nav">
+			<div class="pa-nav-h">{{ _("Main") }}</div>
+			<a href="#dashboard" data-view="dashboard" class="active"><i>🏠</i>{{ _("Dashboard") }}</a>
+			<a href="#attendance" data-view="attendance" data-needs-student><i>📅</i>{{ _("Attendance") }}</a>
+			<a href="#fees" data-view="fees" data-needs-student><i>💳</i>{{ _("Fees") }}<em id="pa-fee-badge" hidden></em></a>
+			<a href="#results" data-view="results" data-needs-student><i>🏆</i>{{ _("Results") }}</a>
+			<a href="#homework" data-view="homework" data-needs-student><i>📚</i>{{ _("Homework") }}<em id="pa-hw-badge" hidden></em></a>
+			<a href="#timetable" data-view="timetable" data-needs-student><i>🗓️</i>{{ _("Timetable") }}</a>
+			<a href="#exams" data-view="exams" data-needs-student><i>✍️</i>{{ _("Exams") }}</a>
+			<a href="#more" data-view="more" data-needs-student><i>🚌</i>{{ _("Library & Bus") }}</a>
+			<div class="pa-nav-h">{{ _("Admissions") }}</div>
+			<a href="#applications" data-view="applications"><i>📝</i>{{ _("My Applications") }}{% if applications %}<em>{{ applications|length }}</em>{% endif %}</a>
+			<a href="/student-registration"><i>➕</i>{{ _("New Admission") }}</a>
+			{% if is_staff %}
+			<div class="pa-nav-h">{{ _("Staff") }}</div>
+			<a href="/desk/school-management"><i>🖥️</i>{{ _("School Desk") }}</a>
+			{% endif %}
+		</nav>
+		<a class="pa-logout" href="/logout"><i>⎋</i>{{ _("Logout") }}</a>
+	</aside>
+	<div class="pa-scrim" id="pa-scrim"></div>
+
+	<!-- ===================== MAIN ===================== -->
+	<div class="pa-main">
+		<header class="pa-top">
+			<button class="pa-burger" id="pa-burger" aria-label="{{ _('Menu') }}"><span></span><span></span><span></span></button>
+			<h1 class="pa-title" id="pa-title">{{ _("Dashboard") }}</h1>
+
+			{% if students|length > 1 %}
+			<select class="pa-switch" id="pa-switch" aria-label="{{ _('Select student') }}">
+				{% for s in students %}<option value="{{ s.name }}">{{ s.student_name }}</option>{% endfor %}
+			</select>
+			{% endif %}
+
+			{% if is_staff %}
+			<div class="pa-search">
+				<span>🔎</span>
+				<input id="pa-q" placeholder="{{ _('Preview any student…') }}" autocomplete="off">
+				<div class="pa-results" id="pa-results" hidden></div>
+			</div>
+			{% endif %}
+
+			<div class="pa-user">
+				<span class="pa-uav">{{ (full_name or "U")[0] }}</span>
+				<div class="pa-uinfo"><b>{{ full_name }}</b><small>{{ _("Staff") if is_staff else _("Parent / Student") }}</small></div>
+			</div>
+		</header>
+
+		<main class="pa-content">
+			<input type="hidden" id="pa-default" value="{{ students[0].name if students else '' }}">
+
+			<!-- ---------- DASHBOARD ---------- -->
+			<section class="pa-view" data-view="dashboard">
+				<div class="pa-welcome">
+					<div>
+						<div class="pa-wdate" id="pa-wdate"></div>
+						<h2><span id="pa-greet">{{ _("Hello") }}</span>, {{ full_name }} 👋</h2>
+						<p id="pa-wsub">{{ _("Here is everything happening at school today.") }}</p>
+					</div>
+					<svg class="pa-wart" viewBox="0 0 200 140" aria-hidden="true">
+						<rect x="20" y="96" width="70" height="12" rx="3" fill="#fbbf24"/><rect x="26" y="84" width="60" height="12" rx="3" fill="#34d399"/><rect x="32" y="72" width="50" height="12" rx="3" fill="#f472b6"/>
+						<path d="M120 30l50 18-50 18-50-18z" fill="#fff"/><path d="M92 56v22c0 8 12 16 28 16s28-8 28-16V56l-28 10z" fill="#e0e7ff"/>
+						<path d="M166 50v26" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/><circle cx="166" cy="80" r="5" fill="#fde68a"/>
+						<circle cx="180" cy="20" r="6" fill="#fff" opacity=".5"/><circle cx="60" cy="30" r="4" fill="#fff" opacity=".5"/>
+					</svg>
+				</div>
+
+				{% if not students %}
+				<div id="pa-nostu">
+				<div class="{{ 'pa-grid2' if not is_staff else '' }}">
+					{% if is_staff %}
+					<div class="pa-card pa-hilite">
+						<div class="pa-card-h"><h3>🔎 {{ _("Staff preview") }}</h3></div>
+						<p class="pa-muted">{{ _("Search any student from the bar above to see the portal exactly as their parent sees it.") }}</p>
+						<button class="pa-btn" onclick="document.getElementById('pa-q').focus()">{{ _("Search a student") }}</button>
+					</div>
+					{% endif %}
+					{% if not is_staff %}
+					<div class="pa-card pa-empty">
+						{% if awaiting_verification %}
+						<div class="pa-eic">⏳</div><h3>{{ _("Account awaiting verification") }}</h3>
+						<p class="pa-muted">{{ _("The school office will verify your relationship with the student. After that, attendance, fees and results will appear here.") }}</p>
+						{% else %}
+						<div class="pa-eic">🎒</div><h3>{{ _("No students linked yet") }}</h3>
+						<p class="pa-muted">{{ _("New to the school? Apply online in a few minutes. Already admitted? Ask the school office to link your login.") }}</p>
+						<a class="pa-btn" href="/student-registration">{{ _("Start Online Admission") }}</a>
+						{% endif %}
+					</div>
+					{% endif %}
+				</div>
+				{% if applications %}
+				<div class="pa-card"><div class="pa-card-h"><h3>📝 {{ _("Recent Applications") }}</h3><a href="#applications" class="pa-link">{{ _("View all") }} →</a></div>
+					<div id="pa-app-mini"></div></div>
+				{% endif %}
+				</div>
+				{% endif %}
+
+				<div id="pa-dash" hidden>
+					<div class="pa-stats" id="pa-stats"></div>
+					<div class="pa-dgrid">
+						<div class="pa-col">
+							<div class="pa-card"><div class="pa-card-h"><h3>🗓️ {{ _("Today's Classes") }}</h3><a href="#timetable" class="pa-link">{{ _("Full timetable") }} →</a></div><div id="pa-today"></div></div>
+							<div class="pa-card"><div class="pa-card-h"><h3>📚 {{ _("Pending Homework") }}</h3><a href="#homework" class="pa-link">{{ _("View all") }} →</a></div><div id="pa-hw-mini"></div></div>
+							<div class="pa-card"><div class="pa-card-h"><h3>🏆 {{ _("Latest Result") }}</h3><a href="#results" class="pa-link">{{ _("All results") }} →</a></div><div id="pa-res-mini"></div></div>
+						</div>
+						<div class="pa-col">
+							<div class="pa-card pa-profile" id="pa-profile"></div>
+							<div class="pa-card"><div class="pa-card-h"><h3>💳 {{ _("Fee Summary") }}</h3><a href="#fees" class="pa-link">{{ _("Details") }} →</a></div><div id="pa-fee-mini"></div></div>
+							<div class="pa-card"><div class="pa-card-h"><h3>✍️ {{ _("Upcoming Exams") }}</h3></div><div id="pa-exam-mini"></div></div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ---------- STUDENT VIEWS (rendered by JS) ---------- -->
+			{% for v in ["attendance", "fees", "results", "homework", "timetable", "exams", "more"] %}
+			<section class="pa-view" data-view="{{ v }}" hidden><div class="pa-card" id="pa-v-{{ v }}"></div></section>
+			{% endfor %}
+
+			<!-- ---------- APPLICATIONS ---------- -->
+			<section class="pa-view" data-view="applications" hidden>
+				<div class="pa-card">
+					<div class="pa-card-h"><h3>📝 {{ _("My Admission Applications") }}</h3><a class="pa-btn pa-btn-sm" href="/student-registration">＋ {{ _("New") }}</a></div>
+					<div id="pa-apps">
+					{% for a in applications %}
+					<div class="pa-app">
+						<div class="pa-app-top">
+							<span class="pa-av">{{ (a.applicant_name or "?")[0] }}</span>
+							<div class="pa-grow"><b>{{ a.applicant_name }}</b><div class="pa-muted">{{ a.name }} · {{ _("Class") }} {{ a.applying_for_class }} · {{ a.academic_year }}</div></div>
+							<span class="pa-pill {{ 'ok' if a.status in ('Approved', 'Enrolled') else 'bad' if a.status == 'Rejected' else 'info' if a.status in ('Waitlisted', 'Draft') else 'warn' }}">{{ _(a.status) }}</span>
+						</div>
+						{% if a.status not in ("Rejected", "Waitlisted", "Draft") %}
+						{% set cur = steps.index(a.status) if a.status in steps else 0 %}
+						<ol class="pa-steps">
+							{% for s in steps %}<li class="{{ 'done' if loop.index0 <= cur else '' }}"><span>{{ '✓' if loop.index0 <= cur else loop.index }}</span><small>{{ _(s) }}</small></li>{% endfor %}
+						</ol>
+						{% endif %}
+						{% if a.decision_remarks %}<div class="pa-note">{{ a.decision_remarks }}</div>{% endif %}
+					</div>
+					{% else %}
+					<div class="pa-blank"><div>📭</div>{{ _("You have not applied for admission yet.") }}</div>
+					{% endfor %}
+					</div>
+				</div>
+			</section>
+		</main>
+	</div>
+</div>
+{% endblock %}
+
+{% block script %}
+{{ super() }}
+<script>
+(function () {
+	const $ = (s, r = document) => r.querySelector(s);
+	const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+	const esc = (v) => frappe.utils.escape_html(v == null ? "" : String(v));
+	const money = (v) => "₹" + Number(v || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+	const date = (v) => (v ? new Date(String(v).slice(0, 10) + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "");
+	const time = (v) => { const t = String(v || "").split(":"); return t.length > 1 ? `${t[0].padStart(2, "0")}:${t[1]}` : ""; };
+	const KIND = { Paid: "ok", "Partly Paid": "warn", Unpaid: "info", Overdue: "bad", Pass: "ok", Fail: "bad", Absent: "bad",
+		Present: "ok", Late: "warn", Leave: "info", "Half Day": "warn", Submitted: "ok", Reviewed: "ok", "Not Submitted": "bad" };
+	const pill = (t) => `<span class="pa-pill ${KIND[t] || "muted"}">${esc(t)}</span>`;
+	const blank = (icon, msg) => `<div class="pa-blank"><div>${icon}</div>${msg}</div>`;
+	const table = (cols, rows, emptyMsg) => rows && rows.length
+		? `<div class="pa-tw"><table class="pa-table"><thead><tr>${cols.map((c) => `<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${
+			rows.map((r) => `<tr>${cols.map((c) => `<td data-label="${c[0]}">${c[1](r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+		: blank("✨", emptyMsg || __("Nothing to show"));
+	const TITLES = { dashboard: __("Dashboard"), attendance: __("Attendance"), fees: __("Fees"), results: __("Results"),
+		homework: __("Homework"), timetable: __("Timetable"), exams: __("Exams"), more: __("Library & Bus"), applications: __("My Applications") };
+	const today = new Date().toLocaleDateString("en-US", { weekday: "long" });
+	let data = null, view = "dashboard";
+
+	// ---------------- header greeting
+	const h = new Date().getHours();
+	$("#pa-greet").textContent = h < 12 ? __("Good morning") : h < 17 ? __("Good afternoon") : __("Good evening");
+	$("#pa-wdate").textContent = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+	// ---------------- navigation
+	function go(v) {
+		if (!TITLES[v]) v = "dashboard";
+		const needs = $(`#pa-nav a[data-view="${v}"]`)?.hasAttribute("data-needs-student");
+		view = v;
+		$$(".pa-view").forEach((s) => (s.hidden = s.dataset.view !== v));
+		$$("#pa-nav a[data-view]").forEach((a) => a.classList.toggle("active", a.dataset.view === v));
+		$("#pa-title").textContent = TITLES[v];
+		document.body.classList.remove("pa-open");
+		if (needs) {
+			if (data) renderView(v);
+			else $(`#pa-v-${v}`).innerHTML = blank("👆", {{ is_staff | tojson }} ? __("Search a student from the top bar to preview.") : __("No student linked yet."));
+		}
+		window.scrollTo({ top: 0 });
+	}
+	window.addEventListener("hashchange", () => go(location.hash.slice(1)));
+	$("#pa-burger").addEventListener("click", () => document.body.classList.toggle("pa-open"));
+	$("#pa-scrim").addEventListener("click", () => document.body.classList.remove("pa-open"));
+
+	// ---------------- data
+	function load(student) {
+		$("#pa-dash").hidden = false;
+		if ($("#pa-nostu")) $("#pa-nostu").hidden = true;
+		$("#pa-stats").innerHTML = `<div class="pa-skel"></div>`.repeat(4);
+		frappe.call({ method: "school_management.api.get_portal_data", args: { student } }).then((r) => {
+			data = r.message;
+			renderDashboard();
+			if (view !== "dashboard" && view !== "applications") renderView(view);
+		});
+	}
+
+	function ring(pct, size) {
+		const c = pct >= 90 ? "#10b981" : pct >= 75 ? "#f59e0b" : "#ef4444";
+		return `<div class="pa-ring ${size || ""}" style="--p:${pct || 0};--c:${c}"><span>${pct || 0}%</span></div>`;
+	}
+
+	function renderDashboard() {
+		const d = data, s = d.student, e = d.enrollment || {}, a = d.attendance || {};
+		const initials = s.student_name.split(" ").map((x) => x[0]).slice(0, 2).join("");
+		const invoices = d.invoices || [];
+		const outstanding = invoices.reduce((t, i) => t + (i.outstanding_amount || 0), 0);
+		const total = invoices.reduce((t, i) => t + (i.grand_total || 0), 0);
+		const pendingHw = (d.homework || []).filter((x) => (!x.submission_status || x.submission_status === "Not Submitted") && x.homework_status === "Open");
+		const last = (d.results || [])[0];
+
+		$("#pa-wsub").innerHTML = `${__("Showing")} <b>${esc(s.student_name)}</b>${e.school_class ? ` · ${esc(e.school_class)} · ${esc((e.division || "").split("-").pop())}` : ""}`;
+
+		$("#pa-stats").innerHTML = [
+			["📅", "blue", __("Attendance"), a.total ? `${a.percentage}%` : "—", `${a.attended || 0}/${a.total || 0} ${__("days")}`, "attendance"],
+			["💳", outstanding > 0 ? "red" : "green", __("Fees Due"), money(outstanding), outstanding > 0 ? __("Pending") : __("All paid 🎉"), "fees"],
+			["📚", "amber", __("Homework"), pendingHw.length, __("pending"), "homework"],
+			["🏆", "violet", __("Last Result"), last ? `${last.percentage}%` : "—", last ? `${esc(last.grade)} · ${esc(last.exam_name)}` : __("No results"), "results"],
+		].map((x) => `<a class="pa-stat ${x[1]}" href="#${x[5]}"><div class="pa-stat-ic">${x[0]}</div><div><small>${x[2]}</small><b>${x[3]}</b><span>${x[4]}</span></div></a>`).join("");
+
+		// badges
+		$("#pa-hw-badge").hidden = !pendingHw.length; $("#pa-hw-badge").textContent = pendingHw.length;
+		$("#pa-fee-badge").hidden = !(outstanding > 0); $("#pa-fee-badge").textContent = "!";
+
+		// profile
+		$("#pa-profile").innerHTML = `<div class="pa-pcover"></div>
+			${s.student_photo ? `<img src="${esc(s.student_photo)}" class="pa-pav">` : `<div class="pa-pav">${esc(initials)}</div>`}
+			<h3>${esc(s.student_name)}</h3>
+			<div class="pa-muted">${esc(s.name)}${s.gr_number ? ` · GR ${esc(s.gr_number)}` : ""}</div>
+			<div class="pa-pmeta">
+				<div><small>${__("Class")}</small><b>${esc(e.school_class || "—")}</b></div>
+				<div><small>${__("Division")}</small><b>${esc((e.division || "—").split("-").pop())}</b></div>
+				<div><small>${__("Roll No")}</small><b>${esc(e.roll_number || "—")}</b></div>
+			</div>
+			<div class="pa-patt">${ring(a.total ? a.percentage : 0)}<div><b>${__("Attendance")}</b><div class="pa-muted">${a.present || 0} ${__("present")} · ${a.absent || 0} ${__("absent")} · ${a.late || 0} ${__("late")}</div></div></div>`;
+
+		// today's classes
+		const tt = (d.timetable || []).filter((r) => r.weekday === today);
+		$("#pa-today").innerHTML = tt.length ? `<div class="pa-tl">${tt.map((r) => `<div class="pa-tli"><div class="pa-tlt">${time(r.start_time)}<small>${time(r.end_time)}</small></div>
+			<div class="pa-tlb"><b>${esc(r.subject)}</b><span>${esc(r.teacher_name || "")}${r.room ? " · " + esc(r.room) : ""}</span></div></div>`).join("")}</div>`
+			: blank("☕", (d.timetable || []).length ? __("No classes today") : __("Timetable not published yet"));
+
+		// homework
+		$("#pa-hw-mini").innerHTML = pendingHw.length ? pendingHw.slice(0, 4).map((x) => {
+			const late = new Date(x.due_date) < new Date(new Date().toDateString());
+			return `<div class="pa-li"><span class="pa-dot ${late ? "bad" : "warn"}"></span><div class="pa-grow"><b>${esc(x.title)}</b><div class="pa-muted">${esc(x.subject)}</div></div>
+				<span class="pa-pill ${late ? "bad" : "warn"}">${late ? __("Overdue") : __("Due") + " " + date(x.due_date)}</span></div>`;
+		}).join("") : blank("✅", __("All homework submitted"));
+
+		// latest result
+		$("#pa-res-mini").innerHTML = last ? `<div class="pa-resh"><div><b>${esc(last.exam_name)}</b><div class="pa-muted">${__("Grade")} ${esc(last.grade)}${last.rank ? ` · ${__("Rank")} ${last.rank}` : ""}</div></div>
+			<div class="pa-big">${last.percentage}%</div></div>${bars(last.subjects)}` : blank("🏆", __("No published results yet"));
+
+		// fees
+		const paid = total - outstanding, pct = total ? Math.round((paid * 100) / total) : 0;
+		$("#pa-fee-mini").innerHTML = invoices.length ? `<div class="pa-feerow"><div><small>${__("Paid")}</small><b class="ok">${money(paid)}</b></div>
+			<div><small>${__("Due")}</small><b class="${outstanding > 0 ? "bad" : "ok"}">${money(outstanding)}</b></div></div>
+			<div class="pa-prog"><i style="width:${pct}%"></i></div><div class="pa-muted pa-small">${pct}% ${__("of")} ${money(total)} ${__("paid")}</div>
+			${invoices.filter((i) => i.outstanding_amount > 0).slice(0, 2).map((i) => `<div class="pa-li"><div class="pa-grow"><b>${esc(i.instalment || i.name)}</b>
+			<div class="pa-muted">${__("Due")} ${date(i.due_date)}</div></div><b>${money(i.outstanding_amount)}</b></div>`).join("")}`
+			: blank("💳", __("No invoices yet"));
+
+		// exams
+		$("#pa-exam-mini").innerHTML = (d.exams || []).length ? d.exams.slice(0, 4).map((x) => { const dt = new Date(x.exam_date + "T00:00:00");
+			return `<div class="pa-li"><div class="pa-cal"><b>${dt.getDate()}</b><span>${dt.toLocaleDateString("en-IN", { month: "short" })}</span></div>
+				<div class="pa-grow"><b>${esc(x.subject)}</b><div class="pa-muted">${esc(x.exam_name)} · ${time(x.start_time)}</div></div></div>`; }).join("")
+			: blank("🎈", __("No upcoming exams"));
+	}
+
+	function bars(subjects) {
+		return `<div class="pa-bars">${(subjects || []).map((x) => { const p = x.maximum_marks ? Math.round((x.obtained_marks * 100) / x.maximum_marks) : 0;
+			return `<div class="pa-bar"><span class="pa-bar-l">${esc(x.subject)}</span><div class="pa-bar-t"><i style="width:${x.result === "Absent" ? 0 : p}%" class="${KIND[x.result] || ""}"></i></div>
+			<span class="pa-bar-v">${x.result === "Absent" ? "AB" : `${x.obtained_marks}/${x.maximum_marks}`}</span></div>`; }).join("")}</div>`;
+	}
+
+	function renderView(v) {
+		const d = data, b = $(`#pa-v-${v}`);
+		const head = (t, extra) => `<div class="pa-card-h"><h3>${t}</h3>${extra || ""}</div>`;
+		if (v === "attendance") {
+			const a = d.attendance || {};
+			const parts = [["present", "ok"], ["late", "warn"], ["half_day", "warn"], ["absent", "bad"], ["leave", "info"]];
+			b.innerHTML = head("📅 " + __("Attendance Summary")) + `<div class="pa-attop">${ring(a.total ? a.percentage : 0, "lg")}
+				<div class="pa-minis">${parts.map(([k, cls]) => `<div class="pa-mini ${cls}"><b>${a[k] || 0}</b><span>${frappe.model.unscrub(k)}</span></div>`).join("")}</div></div>
+				<h4 class="pa-h4">${__("Recent absences & late arrivals")}</h4>` +
+				table([[__("Date"), (r) => date(r.attendance_date)], [__("Session"), (r) => esc(r.session || __("Full Day"))],
+					[__("Status"), (r) => pill(r.attendance_status)], [__("Remarks"), (r) => esc(r.remarks)]], d.recent_absences, __("Perfect attendance! No absences recorded."));
+		} else if (v === "fees") {
+			const pr = (dt, n, f) => `<a class="pa-link" target="_blank" href="/printview?doctype=${encodeURIComponent(dt)}&name=${encodeURIComponent(n)}&format=${encodeURIComponent(f)}">🖨️ ${__("Print")}</a>`;
+			b.innerHTML = head("💳 " + __("Fee Invoices")) + table([[__("Invoice"), (r) => `<b>${esc(r.instalment || r.name)}</b><div class="pa-muted pa-small">${esc(r.name)}</div>`],
+				[__("Due"), (r) => date(r.due_date)], [__("Total"), (r) => money(r.grand_total)], [__("Paid"), (r) => money(r.paid_amount)],
+				[__("Balance"), (r) => `<b>${money(r.outstanding_amount)}</b>`], [__("Status"), (r) => pill(r.status)],
+				["", (r) => pr("Fee Invoice", r.name, "School Fee Invoice")]], d.invoices, __("No invoices yet")) +
+				`<h4 class="pa-h4">🧾 ${__("Payments received")}</h4>` + table([[__("Receipt"), (r) => esc(r.name)], [__("Date"), (r) => date(r.posting_date)],
+				[__("Amount"), (r) => `<b>${money(r.paid_amount)}</b>`], [__("Mode"), (r) => esc(r.mode_of_payment)], [__("Reference"), (r) => esc(r.reference_no)],
+				["", (r) => pr("Fee Payment", r.name, "Fee Receipt")]], d.payments, __("No payments yet"));
+		} else if (v === "results") {
+			b.innerHTML = head("🏆 " + __("Exam Results")) + ((d.results || []).length ? d.results.map((r) => `<div class="pa-result">
+				<div class="pa-resh"><div><b>${esc(r.exam_name)}</b><div class="pa-muted">${__("Published")} ${date(r.published_on)}</div></div>
+				<div class="pa-resr"><div class="pa-big">${r.percentage}%</div><div class="pa-muted">${__("Grade")} ${esc(r.grade)}${r.rank ? ` · ${__("Rank")} ${r.rank}` : ""}</div></div></div>
+				${bars(r.subjects)}<div class="pa-resf">${pill(r.result_status)}
+				<a class="pa-btn pa-btn-sm" target="_blank" href="/printview?doctype=Student%20Result&name=${encodeURIComponent(r.name)}&format=Report%20Card">📄 ${__("Report Card")}</a></div></div>`).join("")
+				: blank("🏆", __("No published results yet")));
+		} else if (v === "homework") {
+			b.innerHTML = head("📚 " + __("Homework")) + ((d.homework || []).length ? d.homework.map((x) => {
+				const done = x.submission_status && x.submission_status !== "Not Submitted";
+				const overdue = !done && new Date(x.due_date) < new Date(new Date().toDateString());
+				return `<div class="pa-hw ${done ? "done" : overdue ? "late" : ""}"><div class="pa-resh"><div><b>${esc(x.title)}</b>
+					<div class="pa-muted">${esc(x.subject)} · ${__("Due")} ${date(x.due_date)}</div></div>${pill(x.submission_status || "Not Submitted")}</div>
+					<div class="pa-instr">${x.instructions || ""}</div>
+					${x.feedback || x.score ? `<div class="pa-note">⭐ ${__("Score")}: <b>${esc(x.score || "-")}</b> ${x.feedback ? "· " + esc(x.feedback) : ""}</div>` : ""}
+					${!done && x.homework_status === "Open" ? `<form class="pa-hwf" data-hw="${esc(x.name)}"><textarea rows="3" placeholder="${__("Write your answer here…")}"></textarea>
+					<div class="pa-hwf-row"><label class="pa-file">📎 <span>${__("Attach file")}</span><input type="file" hidden></label>
+					<button class="pa-btn pa-btn-sm" type="submit">${__("Submit Homework")}</button></div></form>` : ""}</div>`;
+			}).join("") : blank("📚", __("No homework assigned")));
+			$$(".pa-hwf", b).forEach((f) => {
+				f.addEventListener("submit", submitHomework);
+				const inp = f.querySelector("input[type=file]");
+				inp.addEventListener("change", () => (f.querySelector(".pa-file span").textContent = inp.files[0] ? inp.files[0].name : __("Attach file")));
+			});
+		} else if (v === "timetable") {
+			const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+			const rows = d.timetable || [];
+			if (!rows.length) { b.innerHTML = head("🗓️ " + __("Weekly Timetable")) + blank("🗓️", __("Timetable not published yet")); return; }
+			const periods = [...new Map(rows.map((r) => [r.period, r])).values()];
+			const used = days.filter((x) => rows.some((r) => r.weekday === x));
+			b.innerHTML = head("🗓️ " + __("Weekly Timetable")) + `<div class="pa-tw"><table class="pa-tt"><thead><tr><th></th>${used.map((x) => `<th class="${x === today ? "today" : ""}">${x.slice(0, 3)}</th>`).join("")}</tr></thead><tbody>${
+				periods.map((p) => `<tr><th>${esc(p.period)}<div class="pa-muted pa-small">${time(p.start_time)}–${time(p.end_time)}</div></th>${used.map((day) => {
+					const s = rows.find((r) => r.weekday === day && r.period === p.period);
+					return `<td class="${day === today ? "today" : ""}">${s ? `<div class="pa-slot"><b>${esc(s.subject)}</b><small>${esc(s.teacher_name || "")}${s.room ? " · " + esc(s.room) : ""}</small></div>` : ""}</td>`;
+				}).join("")}</tr>`).join("")}</tbody></table></div>`;
+		} else if (v === "exams") {
+			b.innerHTML = head("✍️ " + __("Upcoming Exams")) + ((d.exams || []).length ? `<div class="pa-exams">${d.exams.map((x) => { const dt = new Date(x.exam_date + "T00:00:00");
+				return `<div class="pa-exam"><div class="pa-cal"><b>${dt.getDate()}</b><span>${dt.toLocaleDateString("en-IN", { month: "short" })}</span></div>
+				<div><b>${esc(x.subject)}</b><div class="pa-muted">${esc(x.exam_name)}</div><div class="pa-muted pa-small">⏰ ${time(x.start_time)}–${time(x.end_time)}${x.room ? " · 📍 " + esc(x.room) : ""}</div></div></div>`; }).join("")}</div>`
+				: blank("✍️", __("No upcoming exams")));
+		} else if (v === "more") {
+			b.innerHTML = head("📖 " + __("Library books with the student")) + table([[__("Book"), (r) => `<b>${esc(r.book_title)}</b>`],
+				[__("Issued"), (r) => date(r.issue_date)], [__("Return by"), (r) => date(r.due_date)]], d.library, __("No books issued")) +
+				`<h4 class="pa-h4">🚌 ${__("School bus")}</h4>` + ((d.transport || []).length ? d.transport.map((t) => `<div class="pa-bus">
+				<div><small>${__("Route")}</small><b>${esc(t.route)}</b></div><div><small>${__("Stop")}</small><b>${esc(t.stop)}</b></div>
+				<div><small>${__("Pickup")}</small><b>${time(t.pickup_time) || "—"}</b></div><div><small>${__("Drop")}</small><b>${time(t.drop_time) || "—"}</b></div></div>`).join("")
+				: blank("🚌", __("Not using school transport")));
+		}
+	}
+
+	async function submitHomework(ev) {
+		ev.preventDefault();
+		const f = ev.target, btn = f.querySelector("button");
+		const content = f.querySelector("textarea").value, file = f.querySelector("input[type=file]").files[0];
+		btn.disabled = true;
+		try {
+			let attachment = null;
+			if (file) {
+				const fd = new FormData();
+				fd.append("file", file, file.name);
+				fd.append("is_private", 1);
+				const res = await fetch("/api/method/upload_file", { method: "POST", body: fd, headers: { "X-Frappe-CSRF-Token": frappe.csrf_token } });
+				if (!res.ok) throw new Error("upload");
+				attachment = (await res.json()).message.file_url;
+			}
+			await frappe.call({ method: "school_management.api.submit_homework", args: { homework: f.dataset.hw, student: data.student.name, content, attachment } });
+			frappe.show_alert && frappe.show_alert({ message: __("Homework submitted"), indicator: "green" });
+			load(data.student.name);
+		} catch (e) {
+			btn.disabled = false;
+		}
+	}
+
+	// mini application list on dashboard (no students case)
+	const mini = $("#pa-app-mini");
+	if (mini) mini.innerHTML = $$("#pa-apps .pa-app-top").slice(0, 3).map((x) => `<div class="pa-app">${x.outerHTML}</div>`).join("");
+
+	// student switcher
+	const sw = $("#pa-switch");
+	sw && sw.addEventListener("change", () => load(sw.value));
+
+	// staff preview search
+	const q = $("#pa-q"), res = $("#pa-results");
+	if (q) {
+		let timer;
+		const search = () => frappe.call({ method: "school_management.api.search_students", args: { txt: q.value } }).then((r) => {
+			res.hidden = false;
+			res.innerHTML = (r.message || []).map((s) => `<button data-student="${esc(s.name)}"><span class="pa-av sm">${esc((s.student_name || "?")[0])}</span>
+				<span><b>${esc(s.student_name)}</b><small>${esc(s.name)}</small></span></button>`).join("") || `<div class="pa-muted pa-pad">${__("No students found")}</div>`;
+			$$("button", res).forEach((btn) => btn.addEventListener("click", () => {
+				res.hidden = true;
+				q.value = btn.querySelector("b").textContent;
+				load(btn.dataset.student);
+				if (location.hash !== "#dashboard") location.hash = "dashboard"; else go("dashboard");
+			}));
+		});
+		q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 250); });
+		q.addEventListener("focus", search);
+		document.addEventListener("click", (e) => { if (!e.target.closest(".pa-search")) res.hidden = true; });
+	}
+
+	go(location.hash.slice(1) || "dashboard");
+	if ($("#pa-default").value) load($("#pa-default").value);
+})();
+</script>
+{% endblock %}

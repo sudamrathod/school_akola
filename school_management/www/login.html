@@ -1,0 +1,283 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block style %}
+{{ super() }}
+<link rel="stylesheet" href="/assets/school_management/css/school_login.css?v=1">
+{% endblock %}
+
+{% block page_container %}
+<main class="slg">
+	<!-- ============ LEFT: hero ============ -->
+	<section class="slg-hero" aria-hidden="false">
+		<div class="slg-hero-text">
+			<h1>{{ _("E - Learning") }}</h1>
+			<p>{{ school.school_name }} {{ _("provides a complete digital experience for students, parents and teachers.") }}</p>
+		</div>
+		<ul class="slg-features">
+			<li><span class="slg-fi">
+				<svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
+			</span>{{ _("Smart Attendance") }}</li>
+			<li><span class="slg-fi">
+				<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+			</span>{{ _("Digital Content & Homework") }}</li>
+			<li><span class="slg-fi">
+				<svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg>
+			</span>{{ _("Results & Report Cards") }}</li>
+			<li><span class="slg-fi">
+				<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+			</span>{{ _("Online Fee Payment") }}</li>
+		</ul>
+
+		<!-- illustration: student with laptop -->
+		<svg class="slg-illus" viewBox="0 0 420 340" role="img" aria-label="{{ _('Student learning on a laptop') }}">
+			<circle cx="250" cy="170" r="150" fill="#ffffff" opacity=".55"/>
+			<circle cx="330" cy="70" r="26" fill="#ffd166" opacity=".9"/>
+			<!-- books -->
+			<rect x="40" y="250" width="110" height="18" rx="3" fill="#ef476f"/>
+			<rect x="48" y="232" width="96" height="18" rx="3" fill="#06d6a0"/>
+			<rect x="56" y="214" width="84" height="18" rx="3" fill="#118ab2"/>
+			<!-- hair back -->
+			<path d="M205 70c-38 0-62 28-60 66 2 30 10 62 6 92l70 0c-6-30 2-62 6-92 4-38-20-66-22-66z" fill="#4a2c1d"/>
+			<!-- body -->
+			<path d="M160 300c0-55 25-90 70-90s70 35 70 90z" fill="#3b82f6"/>
+			<path d="M205 210h50l-8 22h-34z" fill="#f2c4a4"/>
+			<!-- neck & face -->
+			<rect x="218" y="178" width="24" height="34" rx="10" fill="#e8b08c"/>
+			<ellipse cx="230" cy="140" rx="40" ry="46" fill="#f2c4a4"/>
+			<!-- hair front -->
+			<path d="M188 132c4-34 26-50 50-48 22 2 36 20 34 44-18-4-38-14-48-30-6 16-20 28-36 34z" fill="#5a3826"/>
+			<!-- eyes / smile -->
+			<ellipse cx="216" cy="146" rx="4" ry="5" fill="#2b2b2b"/>
+			<ellipse cx="246" cy="146" rx="4" ry="5" fill="#2b2b2b"/>
+			<path d="M218 166q12 10 24 0" stroke="#c0605a" stroke-width="3" fill="none" stroke-linecap="round"/>
+			<circle cx="206" cy="160" r="6" fill="#f4a6a0" opacity=".6"/>
+			<circle cx="256" cy="160" r="6" fill="#f4a6a0" opacity=".6"/>
+			<!-- desk -->
+			<rect x="20" y="296" width="390" height="14" rx="4" fill="#94a3b8"/>
+			<!-- laptop -->
+			<path d="M250 296l20-82h110l-20 82z" fill="#cbd5e1"/>
+			<path d="M262 288l16-66h92l-16 66z" fill="#1e293b"/>
+			<path d="M290 248l14 14 26-30" stroke="#22c55e" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+			<rect x="196" y="292" width="170" height="6" rx="3" fill="#e2e8f0"/>
+			<!-- hands -->
+			<ellipse cx="238" cy="286" rx="16" ry="9" fill="#f2c4a4"/>
+			<ellipse cx="280" cy="288" rx="14" ry="8" fill="#f2c4a4"/>
+		</svg>
+	</section>
+
+	<!-- ============ RIGHT: login card ============ -->
+	<section class="slg-panel">
+		<div class="slg-card">
+			<header class="slg-brand">
+				{% if school.logo %}
+				<img src="{{ school.logo }}" alt="{{ school.school_name }}">
+				{% else %}
+				<span class="slg-logo-ph">{{ (school.school_name or "S")[0] }}</span>
+				{% endif %}
+				<div>
+					<div class="slg-school">{{ school.school_name }}</div>
+					{% if school.city or school.affiliation_board %}
+					<div class="slg-sub">{{ school.city or "" }}{% if school.city and school.affiliation_board %}, {% endif %}{{ school.affiliation_board or "" }}</div>
+					{% endif %}
+				</div>
+			</header>
+
+			<!-- login form -->
+			<form id="slg-login" class="slg-view" novalidate>
+				<h2>{{ _("Login to your account") }}</h2>
+				<p class="slg-muted">{{ _("Welcome back, please login to your account.") }}</p>
+
+				<div class="slg-alert" id="slg-error" hidden></div>
+
+				{% if not disable_user_pass_login %}
+				<label class="slg-label" for="slg-usr">{{ _("User ID") }}</label>
+				<div class="slg-input">
+					<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+					<input id="slg-usr" type="text" autocomplete="username" required
+						placeholder="{{ login_label or _('Email') }}">
+				</div>
+
+				<label class="slg-label" for="slg-pwd">{{ _("Password") }}</label>
+				<div class="slg-input">
+					<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+					<input id="slg-pwd" type="password" autocomplete="current-password" required placeholder="••••••••">
+					<button type="button" class="slg-eye" id="slg-eye" aria-label="{{ _('Show password') }}">
+						<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+					</button>
+				</div>
+
+				<div class="slg-row">
+					<label class="slg-check"><input type="checkbox" id="slg-remember"> {{ _("Remember User ID") }}</label>
+					<a href="#" id="slg-to-forgot">{{ _("Forgot Password?") }}</a>
+				</div>
+
+				<button type="submit" class="slg-btn" id="slg-submit">{{ _("Login") }}</button>
+				{% endif %}
+
+				{% if provider_logins %}
+				<div class="slg-or"><span>{{ _("Or Login With") }}</span></div>
+				<div class="slg-social">
+					{% for p in provider_logins %}
+					<a class="slg-soc slg-soc-{{ p.name | lower }}" href="{{ p.auth_url }}">
+						{% if p.icon %}{{ p.icon }}{% endif %}{{ p.provider_name }}
+					</a>
+					{% endfor %}
+				</div>
+				{% endif %}
+
+				<a class="slg-admission" href="/student-registration">
+					🎓 {{ _("New student? Apply for admission online") }} →
+				</a>
+			</form>
+
+			<!-- OTP (two-factor) -->
+			<form id="slg-otp" class="slg-view" hidden novalidate>
+				<h2>{{ _("Verification") }}</h2>
+				<p class="slg-muted" id="slg-otp-msg">{{ _("Enter the verification code.") }}</p>
+				<div class="slg-alert" id="slg-otp-error" hidden></div>
+				<div class="slg-input">
+					<svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-4 9-8 10-4-1-8-5-8-10V6z"/></svg>
+					<input id="slg-otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="123456">
+				</div>
+				<button type="submit" class="slg-btn">{{ _("Verify") }}</button>
+				<a href="#" class="slg-back" data-back>← {{ _("Back to login") }}</a>
+			</form>
+
+			<!-- forgot password -->
+			<form id="slg-forgot" class="slg-view" hidden novalidate>
+				<h2>{{ _("Forgot Password") }}</h2>
+				<p class="slg-muted">{{ _("Enter your registered email. We will send you a link to reset your password.") }}</p>
+				<div class="slg-alert" id="slg-forgot-msg" hidden></div>
+				<div class="slg-input">
+					<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+					<input id="slg-forgot-email" type="email" autocomplete="email" placeholder="you@example.com">
+				</div>
+				<button type="submit" class="slg-btn">{{ _("Send Reset Link") }}</button>
+				<a href="#" class="slg-back" data-back>← {{ _("Back to login") }}</a>
+			</form>
+
+			<footer class="slg-help">
+				{% if school.phone %}
+				<span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+					{{ _("Helpline") }}: <a href="tel:{{ school.phone }}">{{ school.phone }}</a><br>
+					<small>{{ _("9 AM – 5 PM, Monday – Saturday") }}</small></span>
+				{% endif %}
+				{% if school.email %}
+				<span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+					<a href="mailto:{{ school.email }}">{{ school.email }}</a></span>
+				{% endif %}
+			</footer>
+		</div>
+	</section>
+</main>
+{% endblock %}
+
+{% block script %}
+{{ super() }}
+<script>
+(function () {
+	const $ = (id) => document.getElementById(id);
+	const redirectTo = {{ (redirect_to or "") | tojson }};
+	const views = ["slg-login", "slg-otp", "slg-forgot"];
+	let tmpId = null;
+
+	function show(id) { views.forEach(v => { const el = $(v); if (el) el.hidden = v !== id; }); }
+	function flash(el, msg, ok) {
+		if (!el) return;
+		el.textContent = msg; el.hidden = !msg;
+		el.classList.toggle("ok", !!ok);
+	}
+	function stripHtml(s) { const d = document.createElement("div"); d.innerHTML = s || ""; return d.textContent; }
+
+	async function post(method, body) {
+		const res = await fetch("/api/method/" + method, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json", "Accept": "application/json",
+				"X-Frappe-CSRF-Token": (window.frappe && frappe.csrf_token) || "",
+			},
+			body: JSON.stringify(body),
+		});
+		let data = {};
+		try { data = await res.json(); } catch (e) { /* non-json */ }
+		return { ok: res.ok, status: res.status, data };
+	}
+	function errorOf(r, fallback) {
+		if (r.data && r.data._server_messages) {
+			try { return stripHtml(JSON.parse(JSON.parse(r.data._server_messages)[0]).message); } catch (e) {}
+		}
+		if (r.status === 429) return {{ _("Too many attempts. Please try again later.") | tojson }};
+		return stripHtml((r.data && (r.data.message || r.data.exc_type)) || fallback);
+	}
+	function onLoggedIn(data) {
+		const home = data.home_page || "/desk";
+		window.location.href = redirectTo || home;
+	}
+
+	// remember user id (only the id, never the password)
+	try {
+		const saved = localStorage.getItem("slg_user");
+		if (saved && $("slg-usr")) { $("slg-usr").value = saved; $("slg-remember").checked = true; }
+	} catch (e) {}
+
+	$("slg-eye") && $("slg-eye").addEventListener("click", () => {
+		const p = $("slg-pwd"); p.type = p.type === "password" ? "text" : "password";
+	});
+	$("slg-to-forgot") && $("slg-to-forgot").addEventListener("click", (e) => {
+		e.preventDefault(); $("slg-forgot-email").value = ($("slg-usr").value.includes("@") ? $("slg-usr").value : "");
+		flash($("slg-forgot-msg"), ""); show("slg-forgot");
+	});
+	document.querySelectorAll("[data-back]").forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); show("slg-login"); }));
+
+	const loginForm = $("slg-login");
+	loginForm && loginForm.addEventListener("submit", async (e) => {
+		e.preventDefault();
+		const usr = ($("slg-usr") || {}).value?.trim(), pwd = ($("slg-pwd") || {}).value;
+		if (!usr || !pwd) { flash($("slg-error"), {{ _("Please enter User ID and Password.") | tojson }}); return; }
+		try { $("slg-remember").checked ? localStorage.setItem("slg_user", usr) : localStorage.removeItem("slg_user"); } catch (e) {}
+		const btn = $("slg-submit"); btn.disabled = true; btn.textContent = {{ _("Verifying…") | tojson }};
+		flash($("slg-error"), "");
+		try {
+			const r = await post("login", { usr, pwd });
+			if (r.ok && r.data.verification && r.data.tmp_id) {
+				tmpId = r.data.tmp_id;
+				if (r.data.verification.prompt) $("slg-otp-msg").textContent = stripHtml(r.data.verification.prompt);
+				show("slg-otp"); $("slg-otp-code").focus();
+			} else if (r.ok) {
+				onLoggedIn(r.data);
+				return;
+			} else {
+				flash($("slg-error"), errorOf(r, {{ _("Invalid User ID or Password") | tojson }}));
+			}
+		} catch (err) {
+			flash($("slg-error"), {{ _("Network error, please try again.") | tojson }});
+		}
+		btn.disabled = false; btn.textContent = {{ _("Login") | tojson }};
+	});
+
+	$("slg-otp").addEventListener("submit", async (e) => {
+		e.preventDefault();
+		const otp = $("slg-otp-code").value.trim();
+		if (!otp) return;
+		const r = await post("login", { otp, tmp_id: tmpId });
+		if (r.ok && !r.data.verification) onLoggedIn(r.data);
+		else flash($("slg-otp-error"), errorOf(r, {{ _("Invalid verification code") | tojson }}));
+	});
+
+	$("slg-forgot").addEventListener("submit", async (e) => {
+		e.preventDefault();
+		const user = $("slg-forgot-email").value.trim();
+		if (!user) return;
+		const r = await post("frappe.core.doctype.user.user.reset_password", { user });
+		if (r.ok) flash($("slg-forgot-msg"), {{ _("If this email is registered, a password reset link has been sent.") | tojson }}, true);
+		else flash($("slg-forgot-msg"), errorOf(r, {{ _("Could not send reset link") | tojson }}));
+	});
+
+	if (location.hash === "#forgot") $("slg-to-forgot") && $("slg-to-forgot").click();
+})();
+</script>
+{% endblock %}

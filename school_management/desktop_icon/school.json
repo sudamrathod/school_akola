@@ -1,0 +1,19 @@
+{
+ "app": "school_management",
+ "creation": "2026-11-16 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Desktop Icon",
+ "hidden": 0,
+ "icon_type": "App",
+ "idx": 0,
+ "label": "School",
+ "link": "/desk/school-management",
+ "link_type": "External",
+ "logo_url": "/assets/school_management/images/school-logo.svg",
+ "modified": "2026-11-16 10:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "School",
+ "owner": "Administrator",
+ "roles": [],
+ "standard": 1
+}

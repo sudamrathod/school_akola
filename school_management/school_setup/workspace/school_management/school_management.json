@@ -1,0 +1,802 @@
+{
+ "app": "school_management",
+ "charts": [
+  {
+   "chart_name": "Monthly Fee Collection",
+   "label": "Monthly Fee Collection"
+  },
+  {
+   "chart_name": "Students by Class",
+   "label": "Students by Class"
+  },
+  {
+   "chart_name": "Admissions by Status",
+   "label": "Admissions by Status"
+  },
+  {
+   "chart_name": "Fee Invoice Status",
+   "label": "Fee Invoice Status"
+  }
+ ],
+ "content": "[{\"id\": \"hOverview1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>School Overview</b></span>\", \"col\": 12}}, {\"id\": \"nFbmOHnKYa\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Students\", \"col\": 4}}, {\"id\": \"XRvj7uff0L\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Pending Admissions\", \"col\": 4}}, {\"id\": \"YTH8xIZM1J\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Fee Outstanding\", \"col\": 4}}, {\"id\": \"RcoreogrNw\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Invoices\", \"col\": 4}}, {\"id\": \"wmq6OLkTkx\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Books Issued\", \"col\": 4}}, {\"id\": \"9NIQ0Wobtq\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Transport Users\", \"col\": 4}}, {\"id\": \"spOverv001\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"IqK3yn9Ffc\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Monthly Fee Collection\", \"col\": 6}}, {\"id\": \"gMXAdx9G81\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Students by Class\", \"col\": 6}}, {\"id\": \"aSQHqNgAC7\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Admissions by Status\", \"col\": 6}}, {\"id\": \"2qFl41sNLj\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Fee Invoice Status\", \"col\": 6}}, {\"id\": \"hQuickAcc01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick Access</b></span>\", \"col\": 12}}, {\"id\": \"td26fEeVVh\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Student Admission\", \"col\": 3}}, {\"id\": \"DIq2AnHTmt\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Student\", \"col\": 3}}, {\"id\": \"9OBGhnuKon\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Student Attendance\", \"col\": 3}}, {\"id\": \"eNo41eoPni\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fee Payment\", \"col\": 3}}, {\"id\": \"6JDWYlgAAC\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Marks Entry Tool\", \"col\": 3}}, {\"id\": \"TP9gyv1plB\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Outstanding Fees\", \"col\": 3}}, {\"id\": \"Arp5B1Id9Z\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Daily Attendance\", \"col\": 3}}, {\"id\": \"spQuick001\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hModules01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Masters, Transactions &amp; Reports</b></span>\", \"col\": 12}}, {\"id\": \"8JHUdKF0j7\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"elKPoh3pKM\", \"type\": \"card\", \"data\": {\"card_name\": \"Staff\", \"col\": 4}}, {\"id\": \"zKG5mSoyPs\", \"type\": \"card\", \"data\": {\"card_name\": \"Admissions & Students\", \"col\": 4}}, {\"id\": \"tUeC99enq5\", \"type\": \"card\", \"data\": {\"card_name\": \"Attendance\", \"col\": 4}}, {\"id\": \"22wjZRL9Oa\", \"type\": \"card\", \"data\": {\"card_name\": \"Fees\", \"col\": 4}}, {\"id\": \"YsP6ihgIqL\", \"type\": \"card\", \"data\": {\"card_name\": \"Examination\", \"col\": 4}}, {\"id\": \"SmNqE40fAr\", \"type\": \"card\", \"data\": {\"card_name\": \"Timetable & Homework\", \"col\": 4}}, {\"id\": \"aVNqTIAae2\", \"type\": \"card\", \"data\": {\"card_name\": \"Library\", \"col\": 4}}, {\"id\": \"4HZKjht3X1\", \"type\": \"card\", \"data\": {\"card_name\": \"Transport\", \"col\": 4}}]",
+ "creation": "2026-11-17 11:25:26.071536",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "education",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "School Management",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 13,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "School",
+   "link_count": 0,
+   "link_to": "School",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Campus",
+   "link_count": 0,
+   "link_to": "Campus",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Academic Year",
+   "link_count": 0,
+   "link_to": "Academic Year",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Academic Term",
+   "link_count": 0,
+   "link_to": "Academic Term",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "School Class",
+   "link_count": 0,
+   "link_to": "School Class",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Division",
+   "link_count": 0,
+   "link_to": "Division",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Subject",
+   "link_count": 0,
+   "link_to": "Subject",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Room",
+   "link_count": 0,
+   "link_to": "Room",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Period",
+   "link_count": 0,
+   "link_to": "Period",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Grading Scale",
+   "link_count": 0,
+   "link_to": "Grading Scale",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "School Document Type",
+   "link_count": 0,
+   "link_to": "School Document Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Attendance Session",
+   "link_count": 0,
+   "link_to": "Attendance Session",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "School Settings",
+   "link_count": 0,
+   "link_to": "School Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Staff",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Teacher",
+   "link_count": 0,
+   "link_to": "Teacher",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Teacher Allocation",
+   "link_count": 0,
+   "link_to": "Teacher Allocation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Teacher Attendance",
+   "link_count": 0,
+   "link_to": "Teacher Attendance",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Teacher Workload",
+   "link_count": 0,
+   "link_to": "Teacher Workload",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Admissions & Students",
+   "link_count": 8,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Student Admission",
+   "link_count": 0,
+   "link_to": "Student Admission",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Student",
+   "link_count": 0,
+   "link_to": "Student",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Guardian",
+   "link_count": 0,
+   "link_to": "Guardian",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Student Enrollment",
+   "link_count": 0,
+   "link_to": "Student Enrollment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Student Promotion",
+   "link_count": 0,
+   "link_to": "Student Promotion",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Admission Register",
+   "link_count": 0,
+   "link_to": "Admission Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Student Register",
+   "link_count": 0,
+   "link_to": "Student Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Class Strength",
+   "link_count": 0,
+   "link_to": "Class Strength",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Attendance",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Student Attendance",
+   "link_count": 0,
+   "link_to": "Student Attendance",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Daily Attendance",
+   "link_count": 0,
+   "link_to": "Daily Attendance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Monthly Attendance",
+   "link_count": 0,
+   "link_to": "Monthly Attendance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Student Attendance Summary",
+   "link_count": 0,
+   "link_to": "Student Attendance Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fees",
+   "link_count": 11,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fee Category",
+   "link_count": 0,
+   "link_to": "Fee Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fee Structure",
+   "link_count": 0,
+   "link_to": "Fee Structure",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fee Concession",
+   "link_count": 0,
+   "link_to": "Fee Concession",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fee Schedule",
+   "link_count": 0,
+   "link_to": "Fee Schedule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fee Invoice",
+   "link_count": 0,
+   "link_to": "Fee Invoice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fee Payment",
+   "link_count": 0,
+   "link_to": "Fee Payment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fee Refund",
+   "link_count": 0,
+   "link_to": "Fee Refund",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fee Write Off",
+   "link_count": 0,
+   "link_to": "Fee Write Off",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Fee Collection",
+   "link_count": 0,
+   "link_to": "Fee Collection",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Outstanding Fees",
+   "link_count": 0,
+   "link_to": "Outstanding Fees",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Fee Concession Register",
+   "link_count": 0,
+   "link_to": "Fee Concession Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Examination",
+   "link_count": 7,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Examination Type",
+   "link_count": 0,
+   "link_to": "Examination Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Exam Schedule",
+   "link_count": 0,
+   "link_to": "Exam Schedule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Marks Entry Tool",
+   "link_count": 0,
+   "link_to": "Marks Entry Tool",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Student Assessment",
+   "link_count": 0,
+   "link_to": "Student Assessment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Student Result",
+   "link_count": 0,
+   "link_to": "Student Result",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Examination Result",
+   "link_count": 0,
+   "link_to": "Examination Result",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Student Performance",
+   "link_count": 0,
+   "link_to": "Student Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Timetable & Homework",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Class Timetable",
+   "link_count": 0,
+   "link_to": "Class Timetable",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Homework",
+   "link_count": 0,
+   "link_to": "Homework",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Homework Submission",
+   "link_count": 0,
+   "link_to": "Homework Submission",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Library",
+   "link_count": 6,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Book Category",
+   "link_count": 0,
+   "link_to": "Book Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Book",
+   "link_count": 0,
+   "link_to": "Book",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Book Copy",
+   "link_count": 0,
+   "link_to": "Book Copy",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Book Issue",
+   "link_count": 0,
+   "link_to": "Book Issue",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Book Return",
+   "link_count": 0,
+   "link_to": "Book Return",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Library Issue Register",
+   "link_count": 0,
+   "link_to": "Library Issue Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Transport",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "School Vehicle",
+   "link_count": 0,
+   "link_to": "School Vehicle",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Transport Route",
+   "link_count": 0,
+   "link_to": "Transport Route",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Transport Assignment",
+   "link_count": 0,
+   "link_to": "Transport Assignment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Transport Register",
+   "link_count": 0,
+   "link_to": "Transport Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-17 10:00:00",
+ "modified_by": "Administrator",
+ "module": "School Setup",
+ "name": "School Management",
+ "number_cards": [
+  {
+   "label": "Active Students",
+   "number_card_name": "Active Students"
+  },
+  {
+   "label": "Pending Admissions",
+   "number_card_name": "Pending Admissions"
+  },
+  {
+   "label": "Fee Outstanding",
+   "number_card_name": "Fee Outstanding"
+  },
+  {
+   "label": "Overdue Invoices",
+   "number_card_name": "Overdue Invoices"
+  },
+  {
+   "label": "Books Issued",
+   "number_card_name": "Books Issued"
+  },
+  {
+   "label": "Transport Users",
+   "number_card_name": "Transport Users"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 30.0,
+ "shortcuts": [
+  {
+   "color": "#ECAD4B",
+   "doc_view": "",
+   "label": "Student Admission",
+   "link_to": "Student Admission",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "#449CF0",
+   "doc_view": "",
+   "label": "Student",
+   "link_to": "Student",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "#29CD42",
+   "doc_view": "",
+   "label": "Student Attendance",
+   "link_to": "Student Attendance",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "#29CD42",
+   "doc_view": "",
+   "label": "Fee Payment",
+   "link_to": "Fee Payment",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "#7575FF",
+   "doc_view": "",
+   "label": "Marks Entry Tool",
+   "link_to": "Marks Entry Tool",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "#CB2929",
+   "doc_view": "",
+   "label": "Outstanding Fees",
+   "link_to": "Outstanding Fees",
+   "stats_filter": "",
+   "type": "Report"
+  },
+  {
+   "color": "#449CF0",
+   "doc_view": "",
+   "label": "Daily Attendance",
+   "link_to": "Daily Attendance",
+   "stats_filter": "",
+   "type": "Report"
+  }
+ ],
+ "title": "School Management",
+ "type": "Workspace"
+}

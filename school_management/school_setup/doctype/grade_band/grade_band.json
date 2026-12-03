@@ -1,0 +1,70 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-16 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "grade",
+  "minimum_percentage",
+  "maximum_percentage",
+  "grade_point",
+  "is_pass",
+  "remark"
+ ],
+ "fields": [
+  {
+   "fieldname": "grade",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Grade",
+   "reqd": 1
+  },
+  {
+   "fieldname": "minimum_percentage",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Minimum Percentage",
+   "reqd": 1
+  },
+  {
+   "fieldname": "maximum_percentage",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Maximum Percentage",
+   "reqd": 1
+  },
+  {
+   "fieldname": "grade_point",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Grade Point"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_pass",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Pass Grade"
+  },
+  {
+   "fieldname": "remark",
+   "fieldtype": "Data",
+   "label": "Remark"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-16 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "School Setup",
+ "name": "Grade Band",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

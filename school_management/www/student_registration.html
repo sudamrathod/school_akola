@@ -1,0 +1,284 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Student Registration Form") }} · {{ school.school_name }}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block style %}
+{{ super() }}
+<link rel="stylesheet" href="/assets/school_management/css/student_registration.css?v=1">
+{% endblock %}
+
+{% block page_container %}
+<main class="srf">
+	<div class="srf-wrap">
+		<h1 class="srf-title">{{ _("Student Registration Form") }}</h1>
+
+		<div class="srf-box">
+			<!-- ================= form ================= -->
+			<section class="srf-form-side">
+				{% if not years or not classes %}
+				<div class="srf-closed">
+					<div class="srf-big">📭</div>
+					<h2>{{ _("Admissions are currently closed") }}</h2>
+					<p>{{ _("Please check back later or contact the school office.") }}</p>
+					<a class="srf-link" href="/login">{{ _("Go to Login") }}</a>
+				</div>
+				{% else %}
+				<form id="srf-form" novalidate>
+					<div class="srf-alert" id="srf-error" hidden></div>
+					{% if not is_guest %}
+					<div class="srf-note">{{ _("Logged in as {0}. This application will appear in your portal.").format(user_name) }}</div>
+					{% endif %}
+
+					<div class="srf-grid2">
+						<div class="srf-f">
+							<label for="first_name">{{ _("First Name") }}: <b>*</b></label>
+							<input id="first_name" name="first_name" placeholder="{{ _('First Name') }}" maxlength="60" required>
+						</div>
+						<div class="srf-f">
+							<label for="last_name">{{ _("Last Name") }}:</label>
+							<input id="last_name" name="last_name" placeholder="{{ _('Last Name') }}" maxlength="60">
+						</div>
+					</div>
+
+					<div class="srf-grid2">
+						<div class="srf-f">
+							<label for="date_of_birth">{{ _("Date of Birth") }}: <b>*</b></label>
+							<input id="date_of_birth" name="date_of_birth" type="date" required>
+						</div>
+						<div class="srf-f">
+							<label for="applying_for_class">{{ _("Class") }}: <b>*</b></label>
+							<select id="applying_for_class" name="applying_for_class" required>
+								<option value="">{{ _("Select Class") }}</option>
+								{% for c in classes %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+							</select>
+						</div>
+					</div>
+
+					{% if years | length > 1 %}
+					<div class="srf-f">
+						<label for="academic_year">{{ _("Academic Year") }}: <b>*</b></label>
+						<select id="academic_year" name="academic_year" required>
+							{% for y in years %}<option value="{{ y }}" {% if y == current_year %}selected{% endif %}>{{ y }}</option>{% endfor %}
+						</select>
+					</div>
+					{% else %}
+					<input type="hidden" name="academic_year" value="{{ current_year }}">
+					{% endif %}
+
+					<div class="srf-grid2">
+						<div class="srf-f">
+							<label for="guardian_name">{{ _("Parent / Guardian Name") }}: <b>*</b></label>
+							<input id="guardian_name" name="guardian_name" placeholder="{{ _('Parent Name') }}" maxlength="100"
+								value="{{ user_name if not is_guest else '' }}" required>
+						</div>
+						<div class="srf-f">
+							<label for="relation">{{ _("Relation") }}: <b>*</b></label>
+							<select id="relation" name="relation" required>
+								{% for r in ["Father", "Mother", "Guardian", "Grandparent", "Sibling", "Other"] %}
+								<option value="{{ r }}">{{ _(r) }}</option>{% endfor %}
+							</select>
+						</div>
+					</div>
+
+					<div class="srf-f">
+						<label for="guardian_email">{{ _("Email") }}: <b>*</b></label>
+						<input id="guardian_email" name="guardian_email" type="email" placeholder="{{ _('Email') }}"
+							value="{{ user_email or '' }}" {% if not is_guest %}readonly{% endif %} required>
+					</div>
+
+					<div class="srf-f">
+						<label for="guardian_phone">{{ _("Phone") }}: <b>*</b></label>
+						<input id="guardian_phone" name="guardian_phone" type="tel" inputmode="tel" placeholder="{{ _('Phone') }}"
+							maxlength="15" required>
+					</div>
+
+					{% if is_guest %}
+					<div class="srf-f">
+						<label for="password">{{ _("Password") }}: <b>*</b></label>
+						<div class="srf-grid2 srf-tight">
+							<input id="password" name="password" type="password" placeholder="{{ _('Password') }}" autocomplete="new-password" required>
+							<input id="confirm_password" type="password" placeholder="{{ _('Confirm Password') }}" autocomplete="new-password" required>
+						</div>
+						<small class="srf-hint" id="pwd-hint">{{ _("Minimum of 8 characters, with letters and numbers") }}</small>
+					</div>
+					{% endif %}
+
+					<div class="srf-gender">
+						<span class="srf-glabel">{{ _("Gender") }}</span>
+						<label><input type="radio" name="gender" value="Male" checked> {{ _("Male") }}</label>
+						<label><input type="radio" name="gender" value="Female"> {{ _("Female") }}</label>
+						<label><input type="radio" name="gender" value="Other"> {{ _("Other") }}</label>
+					</div>
+
+					<button type="submit" class="srf-btn" id="srf-submit">{{ _("Submit") }}</button>
+
+					<p class="srf-foot">
+						{% if is_guest %}{{ _("Already registered?") }} <a href="/login?redirect-to=/student-registration">{{ _("Login") }}</a> · {% endif %}
+						<a href="/school-admission">{{ _("Detailed admission form") }}</a>
+					</p>
+				</form>
+
+				<div id="srf-done" class="srf-done" hidden>
+					<div class="srf-big">🎉</div>
+					<h2>{{ _("Registration Successful!") }}</h2>
+					<p>{{ _("Your application number is") }}</p>
+					<div class="srf-appno" id="srf-appno"></div>
+					<p class="srf-muted">{{ _("The school office will review your application and contact you. You can track its status in your portal.") }}</p>
+					<a class="srf-btn srf-btn-link" href="/school-portal">{{ _("Go to My Portal") }}</a>
+				</div>
+				{% endif %}
+			</section>
+
+			<!-- ================= illustration ================= -->
+			<aside class="srf-art" aria-hidden="true">
+				<svg viewBox="0 -110 440 630" preserveAspectRatio="xMidYMax slice">
+					<defs>
+						<linearGradient id="srfWall" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0" stop-color="#f6e7d0"/><stop offset="1" stop-color="#e9cfa8"/>
+						</linearGradient>
+					</defs>
+					<rect y="-110" width="440" height="630" fill="url(#srfWall)"/>
+					<!-- ceiling lights -->
+					<g fill="#fffbea"><rect x="40" y="22" width="90" height="10" rx="5"/><rect x="175" y="22" width="90" height="10" rx="5"/><rect x="310" y="22" width="90" height="10" rx="5"/></g>
+					<!-- bookshelves -->
+					<g>
+						<rect x="20" y="70" width="400" height="200" fill="#8b5a2b"/>
+						<g fill="#6d4420"><rect x="20" y="130" width="400" height="8"/><rect x="20" y="196" width="400" height="8"/><rect x="20" y="262" width="400" height="8"/></g>
+						<g>
+							<rect x="30" y="84" width="12" height="46" fill="#c0392b"/><rect x="44" y="90" width="10" height="40" fill="#2980b9"/><rect x="56" y="80" width="14" height="50" fill="#27ae60"/><rect x="72" y="88" width="9" height="42" fill="#f39c12"/><rect x="84" y="84" width="13" height="46" fill="#8e44ad"/>
+							<rect x="120" y="86" width="11" height="44" fill="#16a085"/><rect x="133" y="80" width="14" height="50" fill="#d35400"/><rect x="149" y="90" width="10" height="40" fill="#2c3e50"/><rect x="200" y="84" width="12" height="46" fill="#e74c3c"/><rect x="214" y="88" width="10" height="42" fill="#3498db"/>
+							<rect x="260" y="82" width="13" height="48" fill="#f1c40f"/><rect x="275" y="88" width="10" height="42" fill="#9b59b6"/><rect x="330" y="84" width="12" height="46" fill="#1abc9c"/><rect x="344" y="80" width="14" height="50" fill="#c0392b"/><rect x="380" y="88" width="10" height="42" fill="#2980b9"/>
+							<rect x="34" y="150" width="12" height="46" fill="#2980b9"/><rect x="48" y="156" width="10" height="40" fill="#e67e22"/><rect x="100" y="148" width="14" height="48" fill="#27ae60"/><rect x="160" y="152" width="11" height="44" fill="#c0392b"/><rect x="230" y="150" width="13" height="46" fill="#8e44ad"/>
+							<rect x="245" y="156" width="10" height="40" fill="#f39c12"/><rect x="300" y="148" width="14" height="48" fill="#16a085"/><rect x="360" y="152" width="12" height="44" fill="#d35400"/><rect x="374" y="150" width="11" height="46" fill="#2c3e50"/>
+							<rect x="40" y="216" width="12" height="46" fill="#9b59b6"/><rect x="130" y="220" width="12" height="42" fill="#e74c3c"/><rect x="210" y="214" width="14" height="48" fill="#1abc9c"/><rect x="290" y="218" width="11" height="44" fill="#3498db"/><rect x="390" y="216" width="12" height="46" fill="#f1c40f"/>
+						</g>
+					</g>
+					<!-- back student (boy, red shirt) -->
+					<g>
+						<circle cx="345" cy="232" r="24" fill="#c98b62"/>
+						<path d="M321 226c2-20 18-28 30-26 14 2 22 12 20 26-12-4-30-6-50 0z" fill="#2b1a10"/>
+						<ellipse cx="337" cy="236" rx="2.5" ry="3.2" fill="#2b1a10"/><ellipse cx="353" cy="236" rx="2.5" ry="3.2" fill="#2b1a10"/><path d="M339 248q6 3 12 0" stroke="#8a4a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+						<path d="M300 330c0-40 18-66 45-66s45 26 45 66z" fill="#d62828"/>
+					</g>
+					<!-- middle student -->
+					<g>
+						<path d="M222 200c-26 0-40 22-38 48 2 26 6 50 2 74h70c-4-24 0-48 2-74 2-26-12-48-36-48z" fill="#1f130c"/>
+						<circle cx="232" cy="248" r="27" fill="#d9a07a"/>
+						<path d="M206 240c4-18 16-24 28-22 12 2 22 10 24 22-14-2-30-8-38-16-4 8-8 12-14 16z" fill="#1f130c"/>
+						<ellipse cx="222" cy="252" rx="3" ry="3.8" fill="#2b1a10"/><ellipse cx="242" cy="252" rx="3" ry="3.8" fill="#2b1a10"/><path d="M225 264q7 4 14 0" stroke="#8a4a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+						<path d="M184 360c0-46 20-74 48-74s48 28 48 74z" fill="#ffffff"/>
+						<path d="M200 360l12-60h40l12 60z" fill="#a4262c"/>
+					</g>
+					<!-- desk -->
+					<path d="M0 400 Q220 360 440 380 L440 520 L0 520z" fill="#c8874a"/>
+					<path d="M0 400 Q220 360 440 380 L440 394 Q220 374 0 414z" fill="#e0a466"/>
+					<!-- monitors -->
+					<g>
+						<rect x="330" y="300" width="96" height="70" rx="6" fill="#1b1f27"/><rect x="372" y="370" width="10" height="20" fill="#1b1f27"/>
+						<rect x="250" y="320" width="70" height="52" rx="5" fill="#2a2f3a"/><rect x="281" y="372" width="8" height="14" fill="#2a2f3a"/>
+					</g>
+					<!-- front student -->
+					<g>
+						<path d="M92 210c-34 0-52 28-50 62 2 34 8 64 2 96h92c-6-32 0-62 2-96 2-34-16-62-46-62z" fill="#1a0f08"/>
+						<rect x="88" y="300" width="28" height="36" rx="10" fill="#d49a72"/>
+						<ellipse cx="102" cy="270" rx="34" ry="40" fill="#e3ad87"/>
+						<path d="M66 262c4-30 22-42 40-40 18 2 32 16 30 38-16-2-32-12-40-24-6 12-16 22-30 26z" fill="#2a170c"/>
+						<ellipse cx="114" cy="272" rx="3.5" ry="4.5" fill="#2b1a10"/>
+						<ellipse cx="88" cy="272" rx="3.5" ry="4.5" fill="#2b1a10"/>
+						<path d="M94 294q8 4 16 0" stroke="#a5524c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+						<path d="M40 440c0-60 26-104 62-104s62 44 62 104z" fill="#ffffff"/>
+						<path d="M58 440l14-80h60l14 80z" fill="#b3262d"/>
+						<g stroke="#7a1a1f" stroke-width="3" opacity=".55">
+							<path d="M80 360v80M100 360v80M120 360v80M64 390h76M62 415h80"/>
+						</g>
+						<circle cx="88" cy="372" r="3" fill="#7a1a1f"/><circle cx="116" cy="372" r="3" fill="#7a1a1f"/>
+					</g>
+					<!-- keyboard & hands -->
+					<rect x="120" y="420" width="150" height="20" rx="5" fill="#2a2f3a" transform="rotate(-6 195 430)"/>
+					<g fill="#3a404d" transform="rotate(-6 195 430)">
+						<rect x="128" y="424" width="134" height="4" rx="2"/><rect x="128" y="431" width="134" height="4" rx="2"/>
+					</g>
+					<ellipse cx="160" cy="426" rx="18" ry="9" fill="#e3ad87"/>
+					<ellipse cx="226" cy="418" rx="16" ry="8" fill="#e3ad87"/>
+					<ellipse cx="300" cy="440" rx="20" ry="12" fill="#2a2f3a"/>
+				</svg>
+			</aside>
+		</div>
+	</div>
+</main>
+{% endblock %}
+
+{% block script %}
+{{ super() }}
+<script>
+(function () {
+	const form = document.getElementById("srf-form");
+	if (!form) return;
+	const err = document.getElementById("srf-error");
+	const isGuest = {{ is_guest | tojson }};
+	const T = {
+		required: {{ _("Please fill all required (*) fields.") | tojson }},
+		email: {{ _("Please enter a valid email address.") | tojson }},
+		phone: {{ _("Please enter a valid phone number (10–15 digits).") | tojson }},
+		dob: {{ _("Date of birth must be in the past.") | tojson }},
+		pwd: {{ _("Password must be at least 8 characters and contain letters and numbers.") | tojson }},
+		match: {{ _("Passwords do not match.") | tojson }},
+		submitting: {{ _("Submitting…") | tojson }},
+		submit: {{ _("Submit") | tojson }},
+		failed: {{ _("Could not submit. Please try again.") | tojson }},
+	};
+	const dob = document.getElementById("date_of_birth");
+	dob.max = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+
+	function fail(msg, el) {
+		err.textContent = msg; err.hidden = false;
+		if (el) { el.classList.add("srf-bad"); el.focus(); }
+		err.scrollIntoView({ behavior: "smooth", block: "center" });
+	}
+	form.addEventListener("input", (e) => e.target.classList.remove("srf-bad"));
+
+	const pwd = document.getElementById("password");
+	const hint = document.getElementById("pwd-hint");
+	const pwdOk = (v) => v.length >= 8 && /[A-Za-z]/.test(v) && /\d/.test(v);
+	pwd && pwd.addEventListener("input", () => {
+		hint.classList.toggle("ok", pwdOk(pwd.value));
+	});
+
+	form.addEventListener("submit", (e) => {
+		e.preventDefault();
+		err.hidden = true;
+		const args = Object.fromEntries(new FormData(form).entries());
+		for (const el of form.querySelectorAll("[required]")) {
+			if (!el.value.trim()) return fail(T.required, el);
+		}
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(args.guardian_email)) return fail(T.email, form.guardian_email);
+		if (!/^\+?[\d\s-]{10,15}$/.test(args.guardian_phone)) return fail(T.phone, form.guardian_phone);
+		if (args.date_of_birth >= new Date().toISOString().slice(0, 10)) return fail(T.dob, dob);
+		if (isGuest) {
+			if (!pwdOk(args.password)) return fail(T.pwd, pwd);
+			if (args.password !== document.getElementById("confirm_password").value)
+				return fail(T.match, document.getElementById("confirm_password"));
+		}
+		const btn = document.getElementById("srf-submit");
+		btn.disabled = true; btn.textContent = T.submitting;
+		frappe.call({
+			method: "school_management.api.apply_for_admission",
+			type: "POST", args,
+			freeze: false,
+			callback(r) {
+				if (!r.message) return;
+				form.hidden = true;
+				document.getElementById("srf-appno").textContent = r.message.application;
+				document.getElementById("srf-done").hidden = false;
+			},
+			error(r) {
+				btn.disabled = false; btn.textContent = T.submit;
+			},
+			always() { btn.disabled = false; btn.textContent = T.submit; },
+		});
+	});
+})();
+</script>
+{% endblock %}

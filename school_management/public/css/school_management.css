@@ -1,0 +1,3 @@
+/* Desk tweaks for School Management */
+.frappe-control[data-fieldname="get_students"] .btn,
+.frappe-control[data-fieldname="get_outstanding_invoices"] .btn { font-weight: 600; }

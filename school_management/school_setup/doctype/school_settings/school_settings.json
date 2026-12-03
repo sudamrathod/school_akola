@@ -1,0 +1,425 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-16 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_20",
+  "default_school",
+  "current_academic_year",
+  "column_break_21",
+  "allow_multiple_enrollments_per_year",
+  "prevent_overlapping_academic_years",
+  "section_break_22",
+  "allow_future_attendance",
+  "attendance_backdate_days",
+  "send_absent_notification",
+  "column_break_23",
+  "count_late_as_present",
+  "count_half_day_as_half",
+  "exclude_leave_from_total",
+  "minimum_attendance_percentage",
+  "section_break_24",
+  "fee_due_reminder_days",
+  "overdue_reminder_frequency",
+  "late_fee_amount",
+  "late_fee_category",
+  "column_break_25",
+  "enable_accounting_integration",
+  "company",
+  "receivable_account",
+  "default_income_account",
+  "write_off_account",
+  "cost_center",
+  "customer_group",
+  "section_break_26",
+  "default_grading_scale",
+  "rank_method",
+  "column_break_27",
+  "fail_if_any_subject_failed",
+  "section_break_28",
+  "library_loan_days",
+  "library_max_books_student",
+  "library_max_books_teacher",
+  "column_break_29",
+  "library_fine_per_day",
+  "library_max_renewals",
+  "library_due_reminder_days",
+  "library_fine_fee_category",
+  "section_break_30",
+  "send_email_notifications",
+  "send_sms_notifications",
+  "column_break_31",
+  "vehicle_compliance_reminder_days"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_20",
+   "fieldtype": "Section Break",
+   "label": "Defaults"
+  },
+  {
+   "fieldname": "default_school",
+   "fieldtype": "Link",
+   "label": "Default School",
+   "options": "School"
+  },
+  {
+   "fieldname": "current_academic_year",
+   "fieldtype": "Link",
+   "label": "Current Academic Year",
+   "options": "Academic Year"
+  },
+  {
+   "fieldname": "column_break_21",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "If unchecked, a student can have only one active enrollment per academic year",
+   "fieldname": "allow_multiple_enrollments_per_year",
+   "fieldtype": "Check",
+   "label": "Allow Multiple Enrollments Per Year"
+  },
+  {
+   "default": "1",
+   "fieldname": "prevent_overlapping_academic_years",
+   "fieldtype": "Check",
+   "label": "Prevent Overlapping Academic Years"
+  },
+  {
+   "fieldname": "section_break_22",
+   "fieldtype": "Section Break",
+   "label": "Attendance"
+  },
+  {
+   "fieldname": "allow_future_attendance",
+   "fieldtype": "Check",
+   "label": "Allow Future Attendance"
+  },
+  {
+   "default": "7",
+   "description": "Teachers can mark attendance at most this many days back (0 = no limit)",
+   "fieldname": "attendance_backdate_days",
+   "fieldtype": "Int",
+   "label": "Attendance Backdate Days"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_absent_notification",
+   "fieldtype": "Check",
+   "label": "Send Absent Notification"
+  },
+  {
+   "fieldname": "column_break_23",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "count_late_as_present",
+   "fieldtype": "Check",
+   "label": "Count Late As Present"
+  },
+  {
+   "default": "1",
+   "fieldname": "count_half_day_as_half",
+   "fieldtype": "Check",
+   "label": "Count Half Day As Half"
+  },
+  {
+   "default": "0",
+   "description": "Exclude approved leave from the attendance denominator",
+   "fieldname": "exclude_leave_from_total",
+   "fieldtype": "Check",
+   "label": "Exclude Leave From Total"
+  },
+  {
+   "default": "75",
+   "fieldname": "minimum_attendance_percentage",
+   "fieldtype": "Percent",
+   "label": "Minimum Attendance Percentage"
+  },
+  {
+   "fieldname": "section_break_24",
+   "fieldtype": "Section Break",
+   "label": "Fees"
+  },
+  {
+   "default": "3",
+   "description": "Send due-soon reminder this many days before due date",
+   "fieldname": "fee_due_reminder_days",
+   "fieldtype": "Int",
+   "label": "Fee Due Reminder Days"
+  },
+  {
+   "default": "7",
+   "description": "Repeat overdue reminder every N days (0 = never)",
+   "fieldname": "overdue_reminder_frequency",
+   "fieldtype": "Int",
+   "label": "Overdue Reminder Frequency"
+  },
+  {
+   "description": "Flat late fee added by the overdue job (0 = disabled)",
+   "fieldname": "late_fee_amount",
+   "fieldtype": "Currency",
+   "label": "Late Fee Amount"
+  },
+  {
+   "fieldname": "late_fee_category",
+   "fieldtype": "Link",
+   "label": "Late Fee Category",
+   "options": "Fee Category"
+  },
+  {
+   "fieldname": "column_break_25",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Post Journal Entries in ERPNext for fee invoices, payments, refunds and write-offs",
+   "fieldname": "enable_accounting_integration",
+   "fieldtype": "Check",
+   "label": "Enable Accounting Integration"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "mandatory_depends_on": "eval:doc.enable_accounting_integration",
+   "options": "Company"
+  },
+  {
+   "fieldname": "receivable_account",
+   "fieldtype": "Link",
+   "label": "Receivable Account",
+   "mandatory_depends_on": "eval:doc.enable_accounting_integration",
+   "options": "Account"
+  },
+  {
+   "fieldname": "default_income_account",
+   "fieldtype": "Link",
+   "label": "Default Income Account",
+   "mandatory_depends_on": "eval:doc.enable_accounting_integration",
+   "options": "Account"
+  },
+  {
+   "fieldname": "write_off_account",
+   "fieldtype": "Link",
+   "label": "Write Off Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "description": "Used when creating a Customer for each student",
+   "fieldname": "customer_group",
+   "fieldtype": "Link",
+   "label": "Customer Group",
+   "options": "Customer Group"
+  },
+  {
+   "fieldname": "section_break_26",
+   "fieldtype": "Section Break",
+   "label": "Examination"
+  },
+  {
+   "fieldname": "default_grading_scale",
+   "fieldtype": "Link",
+   "label": "Default Grading Scale",
+   "options": "Grading Scale"
+  },
+  {
+   "default": "Competition (1,2,2,4)",
+   "fieldname": "rank_method",
+   "fieldtype": "Select",
+   "label": "Rank Method",
+   "options": "Competition (1,2,2,4)\nDense (1,2,2,3)\nNo Ranking"
+  },
+  {
+   "fieldname": "column_break_27",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "fail_if_any_subject_failed",
+   "fieldtype": "Check",
+   "label": "Fail If Any Subject Failed"
+  },
+  {
+   "fieldname": "section_break_28",
+   "fieldtype": "Section Break",
+   "label": "Library"
+  },
+  {
+   "default": "14",
+   "fieldname": "library_loan_days",
+   "fieldtype": "Int",
+   "label": "Library Loan Days"
+  },
+  {
+   "default": "2",
+   "fieldname": "library_max_books_student",
+   "fieldtype": "Int",
+   "label": "Library Max Books Student"
+  },
+  {
+   "default": "5",
+   "fieldname": "library_max_books_teacher",
+   "fieldtype": "Int",
+   "label": "Library Max Books Teacher"
+  },
+  {
+   "fieldname": "column_break_29",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "library_fine_per_day",
+   "fieldtype": "Currency",
+   "label": "Library Fine Per Day"
+  },
+  {
+   "default": "2",
+   "fieldname": "library_max_renewals",
+   "fieldtype": "Int",
+   "label": "Library Max Renewals"
+  },
+  {
+   "default": "2",
+   "fieldname": "library_due_reminder_days",
+   "fieldtype": "Int",
+   "label": "Library Due Reminder Days"
+  },
+  {
+   "description": "If set, a draft Fee Invoice is created for student fines",
+   "fieldname": "library_fine_fee_category",
+   "fieldtype": "Link",
+   "label": "Library Fine Fee Category",
+   "options": "Fee Category"
+  },
+  {
+   "fieldname": "section_break_30",
+   "fieldtype": "Section Break",
+   "label": "Notifications"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_email_notifications",
+   "fieldtype": "Check",
+   "label": "Send Email Notifications"
+  },
+  {
+   "description": "Uses ERPNext / Frappe SMS Settings",
+   "fieldname": "send_sms_notifications",
+   "fieldtype": "Check",
+   "label": "Send Sms Notifications"
+  },
+  {
+   "fieldname": "column_break_31",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "15",
+   "fieldname": "vehicle_compliance_reminder_days",
+   "fieldtype": "Int",
+   "label": "Vehicle Compliance Reminder Days"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-16 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "School Setup",
+ "name": "School Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "School Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Principal"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "School Accountant"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Teacher"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Class Teacher"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Librarian"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Transport Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Admission Officer"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
